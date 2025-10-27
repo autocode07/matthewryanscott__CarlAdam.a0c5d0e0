@@ -33,9 +33,9 @@ class PetriNetMeta(type):
     """Autoname members of the net structure class."""
 
     def __new__(mcs, name, bases, dct):
-        cls = cast(Type["PetriNet"], super().__new__(mcs, name, bases, dct))
-        autoname(cls.Structure)
-        return cls
+        """TODO: Implement this function"""
+        autoname(dct)
+        return super().__new__(mcs, name, bases, dct)
 
 
 @define
