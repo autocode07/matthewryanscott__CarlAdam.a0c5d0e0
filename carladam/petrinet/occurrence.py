@@ -44,11 +44,6 @@ class Occurrence:
             if not self.input_colorset_satisfies_weight(arc.weight, input_colorset):
                 # Arc weight specifies more of some color token than place contains.
                 raise ArcWeightQuantityNotSatisfied()
-        # Is the guard satisfied?
-        try:
-            guard_result = self.transition.guard(self.transition_inputs())
-        except Exception as e:
-            raise TransitionGuardRaisesException() from e
         if not guard_result:
             raise TransitionGuardReturnsFalse()
 
