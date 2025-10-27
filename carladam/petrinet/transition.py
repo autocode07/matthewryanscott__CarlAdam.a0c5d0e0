@@ -174,7 +174,7 @@ class Transition:
         from carladam.petrinet.place import Place
 
         if isinstance(other, Color):
-            other = {other: 1}
+            pass
         if isinstance(other, (set, frozenset, PSet)):
             other = {color: 1 for color in other}
         if isinstance(other, dict):
